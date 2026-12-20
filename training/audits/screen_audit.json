@@ -1,0 +1,75 @@
+{
+  "threshold": 0.965,
+  "method": "16x16 INTER_AREA grayscale, zero-mean normalized correlation, both horizontal orientations",
+  "reference_rows": {
+    "demo": 48,
+    "val": 3150,
+    "test": 3150,
+    "oxford_test": 3645
+  },
+  "evaluation_pairs": {
+    "val_vs_demo": [],
+    "test_vs_demo": [],
+    "oxford_test_vs_demo": [],
+    "test_vs_val": [],
+    "oxford_test_vs_val": [],
+    "oxford_test_vs_test": []
+  },
+  "training": {
+    "base": {
+      "source": "v2_clean_train",
+      "size": 56517,
+      "dropped": 6,
+      "matches": [
+        {
+          "row": 11000,
+          "name": "cifar/train/5479",
+          "other": "cifar/train/47410",
+          "flipped": false,
+          "correlation": 0.9710682034492493
+        },
+        {
+          "row": 11027,
+          "name": "cifar/train/5797",
+          "other": "cifar/train/49626",
+          "flipped": false,
+          "correlation": 0.9807414412498474
+        },
+        {
+          "row": 12314,
+          "name": "cifar/train/18373",
+          "other": "cifar/test/7825",
+          "flipped": false,
+          "correlation": 0.9658825397491455
+        },
+        {
+          "row": 15345,
+          "name": "tiny-imagenet-200/train/n02123045/images/n02123045_169.JPEG",
+          "other": "cifar/train/48285",
+          "flipped": false,
+          "correlation": 0.9718678593635559
+        },
+        {
+          "row": 52249,
+          "name": "tiny-imagenet-200/train/n04366367/images/n04366367_55.JPEG",
+          "other": "cifar/train/49767",
+          "flipped": true,
+          "correlation": 0.9661393165588379
+        },
+        {
+          "row": 53622,
+          "name": "tiny-imagenet-200/train/n04540053/images/n04540053_326.JPEG",
+          "other": "tiny-imagenet-200/val/images/val_2047.JPEG",
+          "flipped": true,
+          "correlation": 0.9705770611763
+        }
+      ]
+    },
+    "oxford": {
+      "source": "oxford_train",
+      "size": 3630,
+      "dropped": 0,
+      "matches": []
+    }
+  }
+}

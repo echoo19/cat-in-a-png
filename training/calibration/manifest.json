@@ -1,0 +1,53 @@
+{
+  "config": {
+    "name": "insetPlus",
+    "size": 192,
+    "radius": 16.0,
+    "seed": 1337,
+    "lr": 0.055,
+    "epochs": 30,
+    "batch": 192,
+    "stress": 0.8,
+    "noise": 4.5,
+    "full": true,
+    "mode": "robust",
+    "parent": "inset",
+    "arch": "v4",
+    "mixed": false,
+    "smooth": 0.5,
+    "texture": 0.78,
+    "decay": 3e-05,
+    "contrast": true,
+    "selection": 0.63,
+    "paper": true,
+    "oxford": true,
+    "screen": true,
+    "stem": 27.0,
+    "scans": true
+  },
+  "selected": {
+    "epoch": 19,
+    "train": 0.816716333191429,
+    "clean": 0.87048,
+    "scan": [
+      0.8619,
+      0.84286,
+      0.83651,
+      0.8381,
+      0.86667,
+      0.84286,
+      0.87143,
+      0.86508,
+      0.86667,
+      0.8619,
+      0.8619,
+      0.86508,
+      0.85556,
+      0.87302
+    ],
+    "score": 0.8550268571428573,
+    "seconds": 16.751453887991374
+  },
+  "png": "best.png",
+  "elapsed": 26.352068509993842
+}

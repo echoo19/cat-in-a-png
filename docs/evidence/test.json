@@ -1,0 +1,21 @@
+{
+  "sha256": "66761926dcd1f226151bb75139a30ec8ad4731ce1ee7c2e30785a0b247d32c0f",
+  "chunks": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "pixels": 36864,
+  "nonzero_gradients": 36864,
+  "checkpoint_round_trip": true,
+  "independent_max_error_8_examples": 3.315008644033668e-06,
+  "swapped_max_error": 1.430511474609375e-06,
+  "label_flips": 3150,
+  "examples": 3150,
+  "correct": {
+    "model": 2688,
+    "swapped": 462,
+    "shuffled": 1564,
+    "untrained_portrait": 1575
+  }
+}

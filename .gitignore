@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.ruff_cache/
+training/data/
+training/artifacts/
+/swapped.png

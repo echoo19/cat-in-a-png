@@ -1,0 +1,2689 @@
+{
+  "split": "val",
+  "indices": [
+    711,
+    372,
+    479,
+    360,
+    353,
+    9,
+    950,
+    875,
+    481,
+    629,
+    994,
+    510,
+    874,
+    763,
+    851,
+    556,
+    794,
+    768,
+    132,
+    19,
+    888,
+    597,
+    89,
+    502,
+    887,
+    0,
+    542,
+    975,
+    548,
+    541,
+    521,
+    758,
+    182,
+    963,
+    708,
+    958,
+    411,
+    646,
+    630,
+    1,
+    795,
+    229,
+    937,
+    126,
+    905,
+    908,
+    607,
+    594,
+    107,
+    248,
+    829,
+    345,
+    577,
+    626,
+    28,
+    395,
+    368,
+    109,
+    380,
+    676,
+    408,
+    995,
+    879,
+    569,
+    307,
+    275,
+    571,
+    31,
+    141,
+    4,
+    415,
+    614,
+    221,
+    653,
+    473,
+    14,
+    525,
+    688,
+    57,
+    985,
+    787,
+    486,
+    580,
+    162,
+    329,
+    59,
+    576,
+    255,
+    678,
+    333,
+    328,
+    207,
+    145,
+    704,
+    271,
+    77,
+    894,
+    237,
+    812,
+    973,
+    1793,
+    1069,
+    1716,
+    1439,
+    1780,
+    1651,
+    1802,
+    1517,
+    1728,
+    1182,
+    1504,
+    1623,
+    1917,
+    1264,
+    1455,
+    1446,
+    1300,
+    1392,
+    1696,
+    1977,
+    1442,
+    1245,
+    1736,
+    1858,
+    1741,
+    1921,
+    1792,
+    1856,
+    1458,
+    1536,
+    1648,
+    1402,
+    1551,
+    1211,
+    1367,
+    1807,
+    1531,
+    1619,
+    1149,
+    1199,
+    1702,
+    1838,
+    1077,
+    1569,
+    1852,
+    1232,
+    1731,
+    1842,
+    1554,
+    1061,
+    1431,
+    1313,
+    1227,
+    1786,
+    1763,
+    1161,
+    1966,
+    1133,
+    1075,
+    1422,
+    1549,
+    1116,
+    1535,
+    1918,
+    1771,
+    1586,
+    1712,
+    1766,
+    1193,
+    1695,
+    1559,
+    1960,
+    1111,
+    1449,
+    1027,
+    1627,
+    1037,
+    1289,
+    1961,
+    1223,
+    1488,
+    1620,
+    1432,
+    1444,
+    1954,
+    1896,
+    1148,
+    1119,
+    1513,
+    1847,
+    1285,
+    1622,
+    1959,
+    1178,
+    1202,
+    1011,
+    1503,
+    1560,
+    1751,
+    1420
+  ],
+  "reference": "weights.png",
+  "reference_sha256": "2e5fb7bf44452815b75ccc12da27576f7bae6b4441593be26e03306243e74181",
+  "description": "Simulate damage to model pixels only. Pet inputs unchanged. Confusion rows true and columns predicted, cat first. Balanced subset. No physical measurements.",
+  "rows": [
+    {
+      "disturbance": "clean",
+      "severity": 0,
+      "units": "none",
+      "strength": 0,
+      "seed": null,
+      "accuracy": 0.925,
+      "disagreement": 0.0,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          4,
+          96
+        ]
+      ],
+      "rmse_levels": 0.0,
+      "fraction_changed": 0.0,
+      "folded_cosine": 1.0
+    },
+    {
+      "disturbance": "brightness",
+      "severity": 1,
+      "units": "additive levels",
+      "strength": 3,
+      "seed": null,
+      "accuracy": 0.935,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 2.9944393634796143,
+      "fraction_changed": 0.9989023208618164,
+      "folded_cosine": 0.9999338353495866
+    },
+    {
+      "disturbance": "brightness",
+      "severity": 2,
+      "units": "additive levels",
+      "strength": 15,
+      "seed": null,
+      "accuracy": 0.935,
+      "disagreement": 0.04,
+      "confusion": [
+        [
+          93,
+          7
+        ],
+        [
+          6,
+          94
+        ]
+      ],
+      "rmse_levels": 14.861588478088379,
+      "fraction_changed": 0.9989023208618164,
+      "folded_cosine": 0.9973354976011447
+    },
+    {
+      "disturbance": "brightness",
+      "severity": 3,
+      "units": "additive levels",
+      "strength": 40,
+      "seed": null,
+      "accuracy": 0.805,
+      "disagreement": 0.19,
+      "confusion": [
+        [
+          94,
+          6
+        ],
+        [
+          33,
+          67
+        ]
+      ],
+      "rmse_levels": 38.99455642700195,
+      "fraction_changed": 0.9989023208618164,
+      "folded_cosine": 0.9782966249693584
+    },
+    {
+      "disturbance": "contrast",
+      "severity": 1,
+      "units": "gain about midgray",
+      "strength": 0.95,
+      "seed": null,
+      "accuracy": 0.915,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          88,
+          12
+        ],
+        [
+          5,
+          95
+        ]
+      ],
+      "rmse_levels": 3.3387563228607178,
+      "fraction_changed": 0.9162559509277344,
+      "folded_cosine": 0.9997036746331904
+    },
+    {
+      "disturbance": "contrast",
+      "severity": 2,
+      "units": "gain about midgray",
+      "strength": 0.75,
+      "seed": null,
+      "accuracy": 0.925,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          88,
+          12
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 16.707571029663086,
+      "fraction_changed": 0.9835786819458008,
+      "folded_cosine": 0.9994790164909371
+    },
+    {
+      "disturbance": "contrast",
+      "severity": 3,
+      "units": "gain about midgray",
+      "strength": 0.5,
+      "seed": null,
+      "accuracy": 0.92,
+      "disagreement": 0.005,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          5,
+          95
+        ]
+      ],
+      "rmse_levels": 33.408416748046875,
+      "fraction_changed": 0.9916648864746094,
+      "folded_cosine": 0.9990615550878224
+    },
+    {
+      "disturbance": "gamma",
+      "severity": 1,
+      "units": "encoded power",
+      "strength": 1.05,
+      "seed": null,
+      "accuracy": 0.91,
+      "disagreement": 0.035,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          8,
+          92
+        ]
+      ],
+      "rmse_levels": 3.3530943393707275,
+      "fraction_changed": 0.9659423828125,
+      "folded_cosine": 0.9993581765213534
+    },
+    {
+      "disturbance": "gamma",
+      "severity": 2,
+      "units": "encoded power",
+      "strength": 1.3,
+      "seed": null,
+      "accuracy": 0.6,
+      "disagreement": 0.395,
+      "confusion": [
+        [
+          80,
+          20
+        ],
+        [
+          60,
+          40
+        ]
+      ],
+      "rmse_levels": 18.295551300048828,
+      "fraction_changed": 0.991023063659668,
+      "folded_cosine": 0.9887408621305324
+    },
+    {
+      "disturbance": "gamma",
+      "severity": 3,
+      "units": "encoded power",
+      "strength": 1.8,
+      "seed": null,
+      "accuracy": 0.495,
+      "disagreement": 0.53,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          91,
+          9
+        ]
+      ],
+      "rmse_levels": 41.80424499511719,
+      "fraction_changed": 0.9928503036499023,
+      "folded_cosine": 0.9486870214012815
+    },
+    {
+      "disturbance": "color_temperature",
+      "severity": 1,
+      "units": "opposed R/B gain change",
+      "strength": 0.04,
+      "seed": null,
+      "accuracy": 0.93,
+      "disagreement": 0.005,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 1.1338025331497192,
+      "fraction_changed": 0.8265972137451172,
+      "folded_cosine": 0.9997780902424909
+    },
+    {
+      "disturbance": "color_temperature",
+      "severity": 2,
+      "units": "opposed R/B gain change",
+      "strength": 0.15,
+      "seed": null,
+      "accuracy": 0.935,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 4.098757743835449,
+      "fraction_changed": 0.9197111129760742,
+      "folded_cosine": 0.9983337580218632
+    },
+    {
+      "disturbance": "color_temperature",
+      "severity": 3,
+      "units": "opposed R/B gain change",
+      "strength": 0.35,
+      "seed": null,
+      "accuracy": 0.92,
+      "disagreement": 0.045,
+      "confusion": [
+        [
+          92,
+          8
+        ],
+        [
+          8,
+          92
+        ]
+      ],
+      "rmse_levels": 8.1196870803833,
+      "fraction_changed": 0.9542417526245117,
+      "folded_cosine": 0.992107525584805
+    },
+    {
+      "disturbance": "grayscale_conversion",
+      "severity": 1,
+      "units": "neutral RGB to grayscale, control",
+      "strength": [
+        0.299,
+        0.587,
+        0.114,
+        0
+      ],
+      "seed": null,
+      "accuracy": 0.925,
+      "disagreement": 0.0,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          4,
+          96
+        ]
+      ],
+      "rmse_levels": 0.0,
+      "fraction_changed": 0.0,
+      "folded_cosine": 1.0
+    },
+    {
+      "disturbance": "grayscale_conversion",
+      "severity": 2,
+      "units": "neutral RGB to grayscale, control",
+      "strength": [
+        0.2126,
+        0.7152,
+        0.0722,
+        0
+      ],
+      "seed": null,
+      "accuracy": 0.925,
+      "disagreement": 0.0,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          4,
+          96
+        ]
+      ],
+      "rmse_levels": 0.0,
+      "fraction_changed": 0.0,
+      "folded_cosine": 1.0
+    },
+    {
+      "disturbance": "grayscale_conversion",
+      "severity": 3,
+      "units": "neutral RGB to grayscale, control",
+      "strength": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0
+      ],
+      "seed": null,
+      "accuracy": 0.925,
+      "disagreement": 0.0,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          4,
+          96
+        ]
+      ],
+      "rmse_levels": 0.0,
+      "fraction_changed": 0.0,
+      "folded_cosine": 1.0
+    },
+    {
+      "disturbance": "quantization",
+      "severity": 1,
+      "units": "bits endpoint inclusive",
+      "strength": 7,
+      "seed": null,
+      "accuracy": 0.915,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          6,
+          94
+        ]
+      ],
+      "rmse_levels": 0.707990288734436,
+      "fraction_changed": 0.5012502670288086,
+      "folded_cosine": 0.998998546474072
+    },
+    {
+      "disturbance": "quantization",
+      "severity": 2,
+      "units": "bits endpoint inclusive",
+      "strength": 6,
+      "seed": null,
+      "accuracy": 0.925,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          5,
+          95
+        ]
+      ],
+      "rmse_levels": 1.2357136011123657,
+      "fraction_changed": 0.7506093978881836,
+      "folded_cosine": 0.9949754491606461
+    },
+    {
+      "disturbance": "quantization",
+      "severity": 3,
+      "units": "bits endpoint inclusive",
+      "strength": 4,
+      "seed": null,
+      "accuracy": 0.695,
+      "disagreement": 0.27,
+      "confusion": [
+        [
+          39,
+          61
+        ],
+        [
+          0,
+          100
+        ]
+      ],
+      "rmse_levels": 4.892912864685059,
+      "fraction_changed": 0.9373598098754883,
+      "folded_cosine": 0.9258750895724669
+    },
+    {
+      "disturbance": "limited_dynamic_range",
+      "severity": 1,
+      "units": "levels clipped at each end",
+      "strength": 10,
+      "seed": null,
+      "accuracy": 0.645,
+      "disagreement": 0.39,
+      "confusion": [
+        [
+          97,
+          3
+        ],
+        [
+          68,
+          32
+        ]
+      ],
+      "rmse_levels": 1.5787098407745361,
+      "fraction_changed": 0.06609439849853516,
+      "folded_cosine": 0.9964007866349276
+    },
+    {
+      "disturbance": "limited_dynamic_range",
+      "severity": 2,
+      "units": "levels clipped at each end",
+      "strength": 32,
+      "seed": null,
+      "accuracy": 0.485,
+      "disagreement": 0.56,
+      "confusion": [
+        [
+          87,
+          13
+        ],
+        [
+          90,
+          10
+        ]
+      ],
+      "rmse_levels": 8.219095230102539,
+      "fraction_changed": 0.16070175170898438,
+      "folded_cosine": 0.9735181512626933
+    },
+    {
+      "disturbance": "limited_dynamic_range",
+      "severity": 3,
+      "units": "levels clipped at each end",
+      "strength": 64,
+      "seed": null,
+      "accuracy": 0.495,
+      "disagreement": 0.54,
+      "confusion": [
+        [
+          99,
+          1
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 22.25914764404297,
+      "fraction_changed": 0.40560245513916016,
+      "folded_cosine": 0.8929280380804843
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 1,
+      "units": "additive Gaussian sigma levels",
+      "strength": 0.5,
+      "seed": 31,
+      "accuracy": 0.935,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          91,
+          9
+        ],
+        [
+          4,
+          96
+        ]
+      ],
+      "rmse_levels": 0.569736123085022,
+      "fraction_changed": 0.31652164459228516,
+      "folded_cosine": 0.9987830895287072
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 1,
+      "units": "additive Gaussian sigma levels",
+      "strength": 0.5,
+      "seed": 32,
+      "accuracy": 0.925,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          4,
+          96
+        ]
+      ],
+      "rmse_levels": 0.5702071189880371,
+      "fraction_changed": 0.31688404083251953,
+      "folded_cosine": 0.998781083238517
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 1,
+      "units": "additive Gaussian sigma levels",
+      "strength": 0.5,
+      "seed": 33,
+      "accuracy": 0.93,
+      "disagreement": 0.005,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 0.5685145854949951,
+      "fraction_changed": 0.31542205810546875,
+      "folded_cosine": 0.9987849990347161
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 1,
+      "units": "additive Gaussian sigma levels",
+      "strength": 0.5,
+      "seed": 34,
+      "accuracy": 0.92,
+      "disagreement": 0.005,
+      "confusion": [
+        [
+          88,
+          12
+        ],
+        [
+          4,
+          96
+        ]
+      ],
+      "rmse_levels": 0.5698332190513611,
+      "fraction_changed": 0.31665611267089844,
+      "folded_cosine": 0.9987803906247611
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 1,
+      "units": "additive Gaussian sigma levels",
+      "strength": 0.5,
+      "seed": 35,
+      "accuracy": 0.925,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          88,
+          12
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 0.5688826441764832,
+      "fraction_changed": 0.3155851364135742,
+      "folded_cosine": 0.9987841852237805
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 2,
+      "units": "additive Gaussian sigma levels",
+      "strength": 2,
+      "seed": 31,
+      "accuracy": 0.92,
+      "disagreement": 0.035,
+      "confusion": [
+        [
+          92,
+          8
+        ],
+        [
+          8,
+          92
+        ]
+      ],
+      "rmse_levels": 2.012721538543701,
+      "fraction_changed": 0.8000116348266602,
+      "folded_cosine": 0.9851002672412706
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 2,
+      "units": "additive Gaussian sigma levels",
+      "strength": 2,
+      "seed": 32,
+      "accuracy": 0.93,
+      "disagreement": 0.025,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          4,
+          96
+        ]
+      ],
+      "rmse_levels": 2.0147812366485596,
+      "fraction_changed": 0.8003683090209961,
+      "folded_cosine": 0.9850738702505716
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 2,
+      "units": "additive Gaussian sigma levels",
+      "strength": 2,
+      "seed": 33,
+      "accuracy": 0.915,
+      "disagreement": 0.04,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          7,
+          93
+        ]
+      ],
+      "rmse_levels": 2.010658025741577,
+      "fraction_changed": 0.7983875274658203,
+      "folded_cosine": 0.9851039386176226
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 2,
+      "units": "additive Gaussian sigma levels",
+      "strength": 2,
+      "seed": 34,
+      "accuracy": 0.91,
+      "disagreement": 0.025,
+      "confusion": [
+        [
+          88,
+          12
+        ],
+        [
+          6,
+          94
+        ]
+      ],
+      "rmse_levels": 2.0138964653015137,
+      "fraction_changed": 0.7996854782104492,
+      "folded_cosine": 0.9850503551026446
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 2,
+      "units": "additive Gaussian sigma levels",
+      "strength": 2,
+      "seed": 35,
+      "accuracy": 0.925,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          88,
+          12
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 2.0115697383880615,
+      "fraction_changed": 0.7992277145385742,
+      "folded_cosine": 0.9850870169430932
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 3,
+      "units": "additive Gaussian sigma levels",
+      "strength": 6,
+      "seed": 31,
+      "accuracy": 0.8,
+      "disagreement": 0.195,
+      "confusion": [
+        [
+          91,
+          9
+        ],
+        [
+          31,
+          69
+        ]
+      ],
+      "rmse_levels": 5.94224214553833,
+      "fraction_changed": 0.9307241439819336,
+      "folded_cosine": 0.8885633308598991
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 3,
+      "units": "additive Gaussian sigma levels",
+      "strength": 6,
+      "seed": 32,
+      "accuracy": 0.81,
+      "disagreement": 0.215,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          27,
+          73
+        ]
+      ],
+      "rmse_levels": 5.948605537414551,
+      "fraction_changed": 0.9306278228759766,
+      "folded_cosine": 0.8882242852694765
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 3,
+      "units": "additive Gaussian sigma levels",
+      "strength": 6,
+      "seed": 33,
+      "accuracy": 0.82,
+      "disagreement": 0.175,
+      "confusion": [
+        [
+          93,
+          7
+        ],
+        [
+          29,
+          71
+        ]
+      ],
+      "rmse_levels": 5.935502052307129,
+      "fraction_changed": 0.9297895431518555,
+      "folded_cosine": 0.8884645319814886
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 3,
+      "units": "additive Gaussian sigma levels",
+      "strength": 6,
+      "seed": 34,
+      "accuracy": 0.805,
+      "disagreement": 0.17,
+      "confusion": [
+        [
+          80,
+          20
+        ],
+        [
+          19,
+          81
+        ]
+      ],
+      "rmse_levels": 5.945108413696289,
+      "fraction_changed": 0.9301166534423828,
+      "folded_cosine": 0.8880169581329697
+    },
+    {
+      "disturbance": "sensor_noise",
+      "severity": 3,
+      "units": "additive Gaussian sigma levels",
+      "strength": 6,
+      "seed": 35,
+      "accuracy": 0.78,
+      "disagreement": 0.185,
+      "confusion": [
+        [
+          65,
+          35
+        ],
+        [
+          9,
+          91
+        ]
+      ],
+      "rmse_levels": 5.939226150512695,
+      "fraction_changed": 0.9300642013549805,
+      "folded_cosine": 0.888357028732926
+    },
+    {
+      "disturbance": "ink_spread",
+      "severity": 1,
+      "units": "fraction toward local darkest",
+      "strength": 0.05,
+      "seed": null,
+      "accuracy": 0.93,
+      "disagreement": 0.035,
+      "confusion": [
+        [
+          93,
+          7
+        ],
+        [
+          7,
+          93
+        ]
+      ],
+      "rmse_levels": 0.928299605846405,
+      "fraction_changed": 0.28960132598876953,
+      "folded_cosine": 0.9993946861316171
+    },
+    {
+      "disturbance": "ink_spread",
+      "severity": 2,
+      "units": "fraction toward local darkest",
+      "strength": 0.2,
+      "seed": null,
+      "accuracy": 0.87,
+      "disagreement": 0.135,
+      "confusion": [
+        [
+          96,
+          4
+        ],
+        [
+          22,
+          78
+        ]
+      ],
+      "rmse_levels": 3.653007745742798,
+      "fraction_changed": 0.7702608108520508,
+      "folded_cosine": 0.9925321840206232
+    },
+    {
+      "disturbance": "ink_spread",
+      "severity": 3,
+      "units": "fraction toward local darkest",
+      "strength": 0.5,
+      "seed": null,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 9.112404823303223,
+      "fraction_changed": 0.8651294708251953,
+      "folded_cosine": 0.9246244555836441
+    },
+    {
+      "disturbance": "halftone",
+      "severity": 1,
+      "units": "ordered screen dots per axis per pixel",
+      "strength": 8,
+      "seed": null,
+      "accuracy": 0.93,
+      "disagreement": 0.035,
+      "confusion": [
+        [
+          93,
+          7
+        ],
+        [
+          7,
+          93
+        ]
+      ],
+      "rmse_levels": 1.2178682088851929,
+      "fraction_changed": 0.7467041015625,
+      "folded_cosine": 0.9952616881881522
+    },
+    {
+      "disturbance": "halftone",
+      "severity": 2,
+      "units": "ordered screen dots per axis per pixel",
+      "strength": 4,
+      "seed": null,
+      "accuracy": 0.54,
+      "disagreement": 0.455,
+      "confusion": [
+        [
+          24,
+          76
+        ],
+        [
+          16,
+          84
+        ]
+      ],
+      "rmse_levels": 95.85668182373047,
+      "fraction_changed": 0.9928503036499023,
+      "folded_cosine": 0.11238903776364524
+    },
+    {
+      "disturbance": "halftone",
+      "severity": 3,
+      "units": "ordered screen dots per axis per pixel",
+      "strength": 2,
+      "seed": null,
+      "accuracy": 0.5,
+      "disagreement": 0.465,
+      "confusion": [
+        [
+          8,
+          92
+        ],
+        [
+          8,
+          92
+        ]
+      ],
+      "rmse_levels": 105.78121185302734,
+      "fraction_changed": 0.9928503036499023,
+      "folded_cosine": 0.10165516370922155
+    },
+    {
+      "disturbance": "printer_resolution",
+      "severity": 1,
+      "units": "effective samples across square, BOX down/up",
+      "strength": 1000,
+      "seed": null,
+      "accuracy": 0.925,
+      "disagreement": 0.04,
+      "confusion": [
+        [
+          91,
+          9
+        ],
+        [
+          6,
+          94
+        ]
+      ],
+      "rmse_levels": 1.9608808755874634,
+      "fraction_changed": 0.0787649154663086,
+      "folded_cosine": 0.9848472773019605
+    },
+    {
+      "disturbance": "printer_resolution",
+      "severity": 2,
+      "units": "effective samples across square, BOX down/up",
+      "strength": 768,
+      "seed": null,
+      "accuracy": 0.505,
+      "disagreement": 0.52,
+      "confusion": [
+        [
+          92,
+          8
+        ],
+        [
+          91,
+          9
+        ]
+      ],
+      "rmse_levels": 6.161972522735596,
+      "fraction_changed": 0.6590414047241211,
+      "folded_cosine": 0.8346027472389725
+    },
+    {
+      "disturbance": "printer_resolution",
+      "severity": 3,
+      "units": "effective samples across square, BOX down/up",
+      "strength": 512,
+      "seed": null,
+      "accuracy": 0.55,
+      "disagreement": 0.455,
+      "confusion": [
+        [
+          76,
+          24
+        ],
+        [
+          66,
+          34
+        ]
+      ],
+      "rmse_levels": 8.382125854492188,
+      "fraction_changed": 0.8988466262817383,
+      "folded_cosine": 0.672579286746588
+    },
+    {
+      "disturbance": "optical_blur",
+      "severity": 1,
+      "units": "Gaussian sigma px",
+      "strength": 0.4,
+      "seed": null,
+      "accuracy": 0.9,
+      "disagreement": 0.065,
+      "confusion": [
+        [
+          92,
+          8
+        ],
+        [
+          12,
+          88
+        ]
+      ],
+      "rmse_levels": 1.2945908308029175,
+      "fraction_changed": 0.5013628005981445,
+      "folded_cosine": 0.9966256313725073
+    },
+    {
+      "disturbance": "optical_blur",
+      "severity": 2,
+      "units": "Gaussian sigma px",
+      "strength": 0.7,
+      "seed": null,
+      "accuracy": 0.55,
+      "disagreement": 0.495,
+      "confusion": [
+        [
+          98,
+          2
+        ],
+        [
+          88,
+          12
+        ]
+      ],
+      "rmse_levels": 5.824026107788086,
+      "fraction_changed": 0.880610466003418,
+      "folded_cosine": 0.8919029208347357
+    },
+    {
+      "disturbance": "optical_blur",
+      "severity": 3,
+      "units": "Gaussian sigma px",
+      "strength": 1.2,
+      "seed": null,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 8.846755027770996,
+      "fraction_changed": 0.9103164672851562,
+      "folded_cosine": 0.6952903095582968
+    },
+    {
+      "disturbance": "jpeg",
+      "severity": 1,
+      "units": "Pillow quality",
+      "strength": 100,
+      "seed": null,
+      "accuracy": 0.93,
+      "disagreement": 0.005,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 0.3035554587841034,
+      "fraction_changed": 0.09214591979980469,
+      "folded_cosine": 0.9996556190718192
+    },
+    {
+      "disturbance": "jpeg",
+      "severity": 2,
+      "units": "Pillow quality",
+      "strength": 95,
+      "seed": null,
+      "accuracy": 0.92,
+      "disagreement": 0.015,
+      "confusion": [
+        [
+          87,
+          13
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 1.8493412733078003,
+      "fraction_changed": 0.7767400741577148,
+      "folded_cosine": 0.9847264982611221
+    },
+    {
+      "disturbance": "jpeg",
+      "severity": 3,
+      "units": "Pillow quality",
+      "strength": 80,
+      "seed": null,
+      "accuracy": 0.625,
+      "disagreement": 0.39,
+      "confusion": [
+        [
+          81,
+          19
+        ],
+        [
+          56,
+          44
+        ]
+      ],
+      "rmse_levels": 3.940387725830078,
+      "fraction_changed": 0.886566162109375,
+      "folded_cosine": 0.9289022456530082
+    },
+    {
+      "disturbance": "camera_sharpening",
+      "severity": 1,
+      "units": "unsharp gain, sigma 1 px",
+      "strength": 0.2,
+      "seed": null,
+      "accuracy": 0.935,
+      "disagreement": 0.03,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 1.550009846687317,
+      "fraction_changed": 0.52410888671875,
+      "folded_cosine": 0.9979295392102294
+    },
+    {
+      "disturbance": "camera_sharpening",
+      "severity": 2,
+      "units": "unsharp gain, sigma 1 px",
+      "strength": 0.7,
+      "seed": null,
+      "accuracy": 0.91,
+      "disagreement": 0.085,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          7,
+          93
+        ]
+      ],
+      "rmse_levels": 5.0656023025512695,
+      "fraction_changed": 0.8566884994506836,
+      "folded_cosine": 0.98438458750556
+    },
+    {
+      "disturbance": "camera_sharpening",
+      "severity": 3,
+      "units": "unsharp gain, sigma 1 px",
+      "strength": 1.5,
+      "seed": null,
+      "accuracy": 0.82,
+      "disagreement": 0.165,
+      "confusion": [
+        [
+          83,
+          17
+        ],
+        [
+          19,
+          81
+        ]
+      ],
+      "rmse_levels": 10.196672439575195,
+      "fraction_changed": 0.9292230606079102,
+      "folded_cosine": 0.956118367628047
+    },
+    {
+      "disturbance": "image_resampling",
+      "severity": 1,
+      "units": "intermediate side px, bilinear",
+      "strength": 2048,
+      "seed": null,
+      "accuracy": 0.535,
+      "disagreement": 0.5,
+      "confusion": [
+        [
+          99,
+          1
+        ],
+        [
+          92,
+          8
+        ]
+      ],
+      "rmse_levels": 5.132390022277832,
+      "fraction_changed": 0.8680620193481445,
+      "folded_cosine": 0.9195835568063457
+    },
+    {
+      "disturbance": "image_resampling",
+      "severity": 2,
+      "units": "intermediate side px, bilinear",
+      "strength": 1100,
+      "seed": null,
+      "accuracy": 0.51,
+      "disagreement": 0.515,
+      "confusion": [
+        [
+          96,
+          4
+        ],
+        [
+          94,
+          6
+        ]
+      ],
+      "rmse_levels": 4.818355560302734,
+      "fraction_changed": 0.8482828140258789,
+      "folded_cosine": 0.9267006078059826
+    },
+    {
+      "disturbance": "image_resampling",
+      "severity": 3,
+      "units": "intermediate side px, bilinear",
+      "strength": 850,
+      "seed": null,
+      "accuracy": 0.535,
+      "disagreement": 0.49,
+      "confusion": [
+        [
+          72,
+          28
+        ],
+        [
+          65,
+          35
+        ]
+      ],
+      "rmse_levels": 6.0961198806762695,
+      "fraction_changed": 0.8819637298583984,
+      "folded_cosine": 0.8703882465013698
+    },
+    {
+      "disturbance": "perspective",
+      "severity": 1,
+      "units": "approx projective edge offset px",
+      "strength": 0.1,
+      "seed": null,
+      "accuracy": 0.93,
+      "disagreement": 0.005,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          3,
+          97
+        ]
+      ],
+      "rmse_levels": 0.6368528008460999,
+      "fraction_changed": 0.13730812072753906,
+      "folded_cosine": 0.9988907258538542
+    },
+    {
+      "disturbance": "perspective",
+      "severity": 2,
+      "units": "approx projective edge offset px",
+      "strength": 1,
+      "seed": null,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 5.8019304275512695,
+      "fraction_changed": 0.7132339477539062,
+      "folded_cosine": 0.9121193809202042
+    },
+    {
+      "disturbance": "perspective",
+      "severity": 3,
+      "units": "approx projective edge offset px",
+      "strength": 10,
+      "seed": null,
+      "accuracy": 0.545,
+      "disagreement": 0.49,
+      "confusion": [
+        [
+          96,
+          4
+        ],
+        [
+          87,
+          13
+        ]
+      ],
+      "rmse_levels": 20.95320701599121,
+      "fraction_changed": 0.9076604843139648,
+      "folded_cosine": 0.648529493785566
+    },
+    {
+      "disturbance": "rotation",
+      "severity": 1,
+      "units": "degrees about center",
+      "strength": 0.01,
+      "seed": null,
+      "accuracy": 0.905,
+      "disagreement": 0.04,
+      "confusion": [
+        [
+          88,
+          12
+        ],
+        [
+          7,
+          93
+        ]
+      ],
+      "rmse_levels": 0.8649444580078125,
+      "fraction_changed": 0.30790042877197266,
+      "folded_cosine": 0.9980629424743552
+    },
+    {
+      "disturbance": "rotation",
+      "severity": 2,
+      "units": "degrees about center",
+      "strength": 0.08,
+      "seed": null,
+      "accuracy": 0.51,
+      "disagreement": 0.465,
+      "confusion": [
+        [
+          29,
+          71
+        ],
+        [
+          27,
+          73
+        ]
+      ],
+      "rmse_levels": 6.124246597290039,
+      "fraction_changed": 0.8709096908569336,
+      "folded_cosine": 0.8909435238797577
+    },
+    {
+      "disturbance": "rotation",
+      "severity": 3,
+      "units": "degrees about center",
+      "strength": 0.5,
+      "seed": null,
+      "accuracy": 0.5,
+      "disagreement": 0.465,
+      "confusion": [
+        [
+          0,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ],
+      "rmse_levels": 20.831518173217773,
+      "fraction_changed": 0.9412546157836914,
+      "folded_cosine": 0.15151368564666162
+    },
+    {
+      "disturbance": "uneven_lighting",
+      "severity": 1,
+      "units": "linear edge gain shift",
+      "strength": 0.05,
+      "seed": null,
+      "accuracy": 0.935,
+      "disagreement": 0.01,
+      "confusion": [
+        [
+          91,
+          9
+        ],
+        [
+          4,
+          96
+        ]
+      ],
+      "rmse_levels": 4.642159461975098,
+      "fraction_changed": 0.8394031524658203,
+      "folded_cosine": 0.9996269954346833
+    },
+    {
+      "disturbance": "uneven_lighting",
+      "severity": 2,
+      "units": "linear edge gain shift",
+      "strength": 0.2,
+      "seed": null,
+      "accuracy": 0.93,
+      "disagreement": 0.045,
+      "confusion": [
+        [
+          92,
+          8
+        ],
+        [
+          6,
+          94
+        ]
+      ],
+      "rmse_levels": 18.475801467895508,
+      "fraction_changed": 0.9339056015014648,
+      "folded_cosine": 0.9962590726358664
+    },
+    {
+      "disturbance": "uneven_lighting",
+      "severity": 3,
+      "units": "linear edge gain shift",
+      "strength": 0.5,
+      "seed": null,
+      "accuracy": 0.72,
+      "disagreement": 0.305,
+      "confusion": [
+        [
+          88,
+          12
+        ],
+        [
+          44,
+          56
+        ]
+      ],
+      "rmse_levels": 44.30736541748047,
+      "fraction_changed": 0.962214469909668,
+      "folded_cosine": 0.9769552573419646
+    },
+    {
+      "disturbance": "shadow",
+      "severity": 1,
+      "units": "darkening fraction near left edge",
+      "strength": 0.1,
+      "seed": null,
+      "accuracy": 0.93,
+      "disagreement": 0.045,
+      "confusion": [
+        [
+          93,
+          7
+        ],
+        [
+          7,
+          93
+        ]
+      ],
+      "rmse_levels": 9.48319149017334,
+      "fraction_changed": 0.4354238510131836,
+      "folded_cosine": 0.9994018382252248
+    },
+    {
+      "disturbance": "shadow",
+      "severity": 2,
+      "units": "darkening fraction near left edge",
+      "strength": 0.4,
+      "seed": null,
+      "accuracy": 0.61,
+      "disagreement": 0.385,
+      "confusion": [
+        [
+          86,
+          14
+        ],
+        [
+          64,
+          36
+        ]
+      ],
+      "rmse_levels": 37.96441650390625,
+      "fraction_changed": 0.4867849349975586,
+      "folded_cosine": 0.9918744164070542
+    },
+    {
+      "disturbance": "shadow",
+      "severity": 3,
+      "units": "darkening fraction near left edge",
+      "strength": 0.8,
+      "seed": null,
+      "accuracy": 0.505,
+      "disagreement": 0.52,
+      "confusion": [
+        [
+          98,
+          2
+        ],
+        [
+          97,
+          3
+        ]
+      ],
+      "rmse_levels": 75.9256591796875,
+      "fraction_changed": 0.5105905532836914,
+      "folded_cosine": 0.9646158243880897
+    },
+    {
+      "disturbance": "lens_distortion",
+      "severity": 1,
+      "units": "radial corner offset px",
+      "strength": 0.2,
+      "seed": null,
+      "accuracy": 0.91,
+      "disagreement": 0.025,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          7,
+          93
+        ]
+      ],
+      "rmse_levels": 1.0779941082000732,
+      "fraction_changed": 0.1226511001586914,
+      "folded_cosine": 0.9980095557875592
+    },
+    {
+      "disturbance": "lens_distortion",
+      "severity": 2,
+      "units": "radial corner offset px",
+      "strength": 1,
+      "seed": null,
+      "accuracy": 0.605,
+      "disagreement": 0.4,
+      "confusion": [
+        [
+          38,
+          62
+        ],
+        [
+          17,
+          83
+        ]
+      ],
+      "rmse_levels": 5.279139518737793,
+      "fraction_changed": 0.5534095764160156,
+      "folded_cosine": 0.9544457798019561
+    },
+    {
+      "disturbance": "lens_distortion",
+      "severity": 3,
+      "units": "radial corner offset px",
+      "strength": 6,
+      "seed": null,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 17.26082992553711,
+      "fraction_changed": 0.831878662109375,
+      "folded_cosine": 0.8435560369964868
+    },
+    {
+      "disturbance": "alignment",
+      "severity": 1,
+      "units": "horizontal offset px",
+      "strength": 0.1,
+      "seed": null,
+      "accuracy": 0.92,
+      "disagreement": 0.065,
+      "confusion": [
+        [
+          93,
+          7
+        ],
+        [
+          9,
+          91
+        ]
+      ],
+      "rmse_levels": 1.4141714572906494,
+      "fraction_changed": 0.4311962127685547,
+      "folded_cosine": 0.9935744976376054
+    },
+    {
+      "disturbance": "alignment",
+      "severity": 2,
+      "units": "horizontal offset px",
+      "strength": 0.5,
+      "seed": null,
+      "accuracy": 0.52,
+      "disagreement": 0.515,
+      "confusion": [
+        [
+          96,
+          4
+        ],
+        [
+          92,
+          8
+        ]
+      ],
+      "rmse_levels": 6.955242156982422,
+      "fraction_changed": 0.8688488006591797,
+      "folded_cosine": 0.7743059966018618
+    },
+    {
+      "disturbance": "alignment",
+      "severity": 3,
+      "units": "horizontal offset px",
+      "strength": 1,
+      "seed": null,
+      "accuracy": 0.445,
+      "disagreement": 0.57,
+      "confusion": [
+        [
+          73,
+          27
+        ],
+        [
+          84,
+          16
+        ]
+      ],
+      "rmse_levels": 13.891792297363281,
+      "fraction_changed": 0.9330959320068359,
+      "folded_cosine": 0.24588395884946362
+    },
+    {
+      "disturbance": "paper_curvature",
+      "severity": 1,
+      "units": "vertical sag px",
+      "strength": 0.15,
+      "seed": null,
+      "accuracy": 0.915,
+      "disagreement": 0.05,
+      "confusion": [
+        [
+          92,
+          8
+        ],
+        [
+          9,
+          91
+        ]
+      ],
+      "rmse_levels": 1.5912836790084839,
+      "fraction_changed": 0.4042177200317383,
+      "folded_cosine": 0.993413076147188
+    },
+    {
+      "disturbance": "paper_curvature",
+      "severity": 2,
+      "units": "vertical sag px",
+      "strength": 0.8,
+      "seed": null,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 8.415736198425293,
+      "fraction_changed": 0.7924346923828125,
+      "folded_cosine": 0.7768473503045639
+    },
+    {
+      "disturbance": "paper_curvature",
+      "severity": 3,
+      "units": "vertical sag px",
+      "strength": 3,
+      "seed": null,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 18.23819923400879,
+      "fraction_changed": 0.9007587432861328,
+      "folded_cosine": 0.15896226833206967
+    },
+    {
+      "disturbance": "crop",
+      "severity": 1,
+      "units": "px removed per edge then fit",
+      "strength": 0.1,
+      "seed": null,
+      "accuracy": 0.91,
+      "disagreement": 0.035,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          8,
+          92
+        ]
+      ],
+      "rmse_levels": 0.7331233620643616,
+      "fraction_changed": 0.3319511413574219,
+      "folded_cosine": 0.9983943568164277
+    },
+    {
+      "disturbance": "crop",
+      "severity": 2,
+      "units": "px removed per edge then fit",
+      "strength": 1,
+      "seed": null,
+      "accuracy": 0.58,
+      "disagreement": 0.465,
+      "confusion": [
+        [
+          98,
+          2
+        ],
+        [
+          82,
+          18
+        ]
+      ],
+      "rmse_levels": 5.508563041687012,
+      "fraction_changed": 0.8961420059204102,
+      "folded_cosine": 0.8939195217424891
+    },
+    {
+      "disturbance": "crop",
+      "severity": 3,
+      "units": "px removed per edge then fit",
+      "strength": 5,
+      "seed": null,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 14.55670166015625,
+      "fraction_changed": 0.9391403198242188,
+      "folded_cosine": 0.4815226101626709
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 1,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.1,
+      "seed": 31,
+      "accuracy": 0.84,
+      "disagreement": 0.155,
+      "confusion": [
+        [
+          96,
+          4
+        ],
+        [
+          28,
+          72
+        ]
+      ],
+      "rmse_levels": 2.0461935997009277,
+      "fraction_changed": 0.49185943603515625,
+      "folded_cosine": 0.9856421536757355
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 1,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.1,
+      "seed": 32,
+      "accuracy": 0.855,
+      "disagreement": 0.14,
+      "confusion": [
+        [
+          95,
+          5
+        ],
+        [
+          24,
+          76
+        ]
+      ],
+      "rmse_levels": 2.017611026763916,
+      "fraction_changed": 0.49209117889404297,
+      "folded_cosine": 0.9861313990330506
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 1,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.1,
+      "seed": 33,
+      "accuracy": 0.88,
+      "disagreement": 0.085,
+      "confusion": [
+        [
+          90,
+          10
+        ],
+        [
+          14,
+          86
+        ]
+      ],
+      "rmse_levels": 2.0356056690216064,
+      "fraction_changed": 0.4918251037597656,
+      "folded_cosine": 0.9858702405621629
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 1,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.1,
+      "seed": 34,
+      "accuracy": 0.86,
+      "disagreement": 0.155,
+      "confusion": [
+        [
+          97,
+          3
+        ],
+        [
+          25,
+          75
+        ]
+      ],
+      "rmse_levels": 2.025934934616089,
+      "fraction_changed": 0.49210453033447266,
+      "folded_cosine": 0.9859404447689253
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 1,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.1,
+      "seed": 35,
+      "accuracy": 0.875,
+      "disagreement": 0.13,
+      "confusion": [
+        [
+          96,
+          4
+        ],
+        [
+          21,
+          79
+        ]
+      ],
+      "rmse_levels": 2.0263893604278564,
+      "fraction_changed": 0.49199867248535156,
+      "folded_cosine": 0.9860234524640276
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 2,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.3,
+      "seed": 31,
+      "accuracy": 0.48,
+      "disagreement": 0.515,
+      "confusion": [
+        [
+          74,
+          26
+        ],
+        [
+          78,
+          22
+        ]
+      ],
+      "rmse_levels": 5.754866600036621,
+      "fraction_changed": 0.7720155715942383,
+      "folded_cosine": 0.8630438724132609
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 2,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.3,
+      "seed": 32,
+      "accuracy": 0.515,
+      "disagreement": 0.52,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          97,
+          3
+        ]
+      ],
+      "rmse_levels": 5.674666404724121,
+      "fraction_changed": 0.7720270156860352,
+      "folded_cosine": 0.8668526628370342
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 2,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.3,
+      "seed": 33,
+      "accuracy": 0.48,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          63,
+          37
+        ],
+        [
+          67,
+          33
+        ]
+      ],
+      "rmse_levels": 5.723999977111816,
+      "fraction_changed": 0.7712135314941406,
+      "folded_cosine": 0.8649608721047657
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 2,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.3,
+      "seed": 34,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          99,
+          1
+        ],
+        [
+          99,
+          1
+        ]
+      ],
+      "rmse_levels": 5.700314044952393,
+      "fraction_changed": 0.7716999053955078,
+      "folded_cosine": 0.8661852439960022
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 2,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.3,
+      "seed": 35,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 5.699814319610596,
+      "fraction_changed": 0.7718009948730469,
+      "folded_cosine": 0.8660263385762058
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 3,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.75,
+      "seed": 31,
+      "accuracy": 0.455,
+      "disagreement": 0.53,
+      "confusion": [
+        [
+          33,
+          67
+        ],
+        [
+          42,
+          58
+        ]
+      ],
+      "rmse_levels": 11.620376586914062,
+      "fraction_changed": 0.8863945007324219,
+      "folded_cosine": 0.47619684902135706
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 3,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.75,
+      "seed": 32,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 11.605863571166992,
+      "fraction_changed": 0.8864078521728516,
+      "folded_cosine": 0.47301530760870103
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 3,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.75,
+      "seed": 33,
+      "accuracy": 0.52,
+      "disagreement": 0.445,
+      "confusion": [
+        [
+          5,
+          95
+        ],
+        [
+          1,
+          99
+        ]
+      ],
+      "rmse_levels": 11.64275074005127,
+      "fraction_changed": 0.8861408233642578,
+      "folded_cosine": 0.4751553184627718
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 3,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.75,
+      "seed": 34,
+      "accuracy": 0.5,
+      "disagreement": 0.515,
+      "confusion": [
+        [
+          74,
+          26
+        ],
+        [
+          74,
+          26
+        ]
+      ],
+      "rmse_levels": 11.575182914733887,
+      "fraction_changed": 0.8861827850341797,
+      "folded_cosine": 0.48153593220350677
+    },
+    {
+      "disturbance": "pixel_grid_displacement",
+      "severity": 3,
+      "units": "independent Gaussian jitter sigma px per axis",
+      "strength": 0.75,
+      "seed": 35,
+      "accuracy": 0.49,
+      "disagreement": 0.555,
+      "confusion": [
+        [
+          84,
+          16
+        ],
+        [
+          86,
+          14
+        ]
+      ],
+      "rmse_levels": 11.610595703125,
+      "fraction_changed": 0.8854970932006836,
+      "folded_cosine": 0.4754787288915695
+    },
+    {
+      "disturbance": "combined",
+      "severity": 1,
+      "units": "simulation preset in composite()",
+      "strength": 1,
+      "seed": 31,
+      "accuracy": 0.845,
+      "disagreement": 0.15,
+      "confusion": [
+        [
+          94,
+          6
+        ],
+        [
+          25,
+          75
+        ]
+      ],
+      "rmse_levels": 4.445660591125488,
+      "fraction_changed": 0.9023828506469727,
+      "folded_cosine": 0.987164584363824
+    },
+    {
+      "disturbance": "combined",
+      "severity": 1,
+      "units": "simulation preset in composite()",
+      "strength": 1,
+      "seed": 32,
+      "accuracy": 0.805,
+      "disagreement": 0.19,
+      "confusion": [
+        [
+          94,
+          6
+        ],
+        [
+          33,
+          67
+        ]
+      ],
+      "rmse_levels": 4.44552755355835,
+      "fraction_changed": 0.9027881622314453,
+      "folded_cosine": 0.9871669051504098
+    },
+    {
+      "disturbance": "combined",
+      "severity": 1,
+      "units": "simulation preset in composite()",
+      "strength": 1,
+      "seed": 33,
+      "accuracy": 0.82,
+      "disagreement": 0.185,
+      "confusion": [
+        [
+          96,
+          4
+        ],
+        [
+          32,
+          68
+        ]
+      ],
+      "rmse_levels": 4.446251392364502,
+      "fraction_changed": 0.9024629592895508,
+      "folded_cosine": 0.9871498900910316
+    },
+    {
+      "disturbance": "combined",
+      "severity": 1,
+      "units": "simulation preset in composite()",
+      "strength": 1,
+      "seed": 34,
+      "accuracy": 0.805,
+      "disagreement": 0.19,
+      "confusion": [
+        [
+          92,
+          8
+        ],
+        [
+          31,
+          69
+        ]
+      ],
+      "rmse_levels": 4.44650411605835,
+      "fraction_changed": 0.9025726318359375,
+      "folded_cosine": 0.9871564381298136
+    },
+    {
+      "disturbance": "combined",
+      "severity": 1,
+      "units": "simulation preset in composite()",
+      "strength": 1,
+      "seed": 35,
+      "accuracy": 0.815,
+      "disagreement": 0.19,
+      "confusion": [
+        [
+          94,
+          6
+        ],
+        [
+          31,
+          69
+        ]
+      ],
+      "rmse_levels": 4.443663120269775,
+      "fraction_changed": 0.9024524688720703,
+      "folded_cosine": 0.9871761954724376
+    },
+    {
+      "disturbance": "combined",
+      "severity": 2,
+      "units": "simulation preset in composite()",
+      "strength": 2,
+      "seed": 31,
+      "accuracy": 0.535,
+      "disagreement": 0.5,
+      "confusion": [
+        [
+          99,
+          1
+        ],
+        [
+          92,
+          8
+        ]
+      ],
+      "rmse_levels": 11.800649642944336,
+      "fraction_changed": 0.9639987945556641,
+      "folded_cosine": 0.8065564217285041
+    },
+    {
+      "disturbance": "combined",
+      "severity": 2,
+      "units": "simulation preset in composite()",
+      "strength": 2,
+      "seed": 32,
+      "accuracy": 0.51,
+      "disagreement": 0.525,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          98,
+          2
+        ]
+      ],
+      "rmse_levels": 11.802835464477539,
+      "fraction_changed": 0.9640750885009766,
+      "folded_cosine": 0.8063923809563084
+    },
+    {
+      "disturbance": "combined",
+      "severity": 2,
+      "units": "simulation preset in composite()",
+      "strength": 2,
+      "seed": 33,
+      "accuracy": 0.515,
+      "disagreement": 0.52,
+      "confusion": [
+        [
+          99,
+          1
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "rmse_levels": 11.804069519042969,
+      "fraction_changed": 0.9637308120727539,
+      "folded_cosine": 0.8061785941408189
+    },
+    {
+      "disturbance": "combined",
+      "severity": 2,
+      "units": "simulation preset in composite()",
+      "strength": 2,
+      "seed": 34,
+      "accuracy": 0.545,
+      "disagreement": 0.45,
+      "confusion": [
+        [
+          64,
+          36
+        ],
+        [
+          55,
+          45
+        ]
+      ],
+      "rmse_levels": 11.802597999572754,
+      "fraction_changed": 0.9639015197753906,
+      "folded_cosine": 0.8064826116163536
+    },
+    {
+      "disturbance": "combined",
+      "severity": 2,
+      "units": "simulation preset in composite()",
+      "strength": 2,
+      "seed": 35,
+      "accuracy": 0.51,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          89,
+          11
+        ],
+        [
+          87,
+          13
+        ]
+      ],
+      "rmse_levels": 11.801129341125488,
+      "fraction_changed": 0.963994026184082,
+      "folded_cosine": 0.8064534666839668
+    },
+    {
+      "disturbance": "combined",
+      "severity": 3,
+      "units": "simulation preset in composite()",
+      "strength": 3,
+      "seed": 31,
+      "accuracy": 0.505,
+      "disagreement": 0.46,
+      "confusion": [
+        [
+          7,
+          93
+        ],
+        [
+          6,
+          94
+        ]
+      ],
+      "rmse_levels": 21.248573303222656,
+      "fraction_changed": 0.9770278930664062,
+      "folded_cosine": 0.519111782881112
+    },
+    {
+      "disturbance": "combined",
+      "severity": 3,
+      "units": "simulation preset in composite()",
+      "strength": 3,
+      "seed": 32,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 21.252574920654297,
+      "fraction_changed": 0.9767637252807617,
+      "folded_cosine": 0.5186485639634488
+    },
+    {
+      "disturbance": "combined",
+      "severity": 3,
+      "units": "simulation preset in composite()",
+      "strength": 3,
+      "seed": 33,
+      "accuracy": 0.5,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "rmse_levels": 21.247669219970703,
+      "fraction_changed": 0.9768505096435547,
+      "folded_cosine": 0.5192250427466896
+    },
+    {
+      "disturbance": "combined",
+      "severity": 3,
+      "units": "simulation preset in composite()",
+      "strength": 3,
+      "seed": 34,
+      "accuracy": 0.51,
+      "disagreement": 0.535,
+      "confusion": [
+        [
+          95,
+          5
+        ],
+        [
+          93,
+          7
+        ]
+      ],
+      "rmse_levels": 21.25334358215332,
+      "fraction_changed": 0.9768142700195312,
+      "folded_cosine": 0.5187618364912449
+    },
+    {
+      "disturbance": "combined",
+      "severity": 3,
+      "units": "simulation preset in composite()",
+      "strength": 3,
+      "seed": 35,
+      "accuracy": 0.52,
+      "disagreement": 0.515,
+      "confusion": [
+        [
+          100,
+          0
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "rmse_levels": 21.243860244750977,
+      "fraction_changed": 0.9768047332763672,
+      "folded_cosine": 0.5189620737570987
+    }
+  ]
+}

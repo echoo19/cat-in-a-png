@@ -1,0 +1,55 @@
+{
+  "test": {
+    "sizes": [
+      1000,
+      500,
+      75,
+      750,
+      288,
+      537
+    ],
+    "omit": {}
+  },
+  "val": {
+    "sizes": [
+      1000,
+      500,
+      75,
+      750,
+      288,
+      537
+    ],
+    "omit": {}
+  },
+  "train": {
+    "sizes": [
+      10468,
+      4488,
+      1499,
+      10468,
+      9897,
+      19697
+    ],
+    "omit": {
+      "cifar/train/4146": "cifar/train/46230",
+      "cifar/train/6167": "cifar/test/9141",
+      "cifar/train/7138": "cifar/train/47553",
+      "cifar/train/13857": "cifar/train/46466",
+      "cifar/train/15181": "cifar/train/47526",
+      "cifar/train/18487": "cifar/test/5368",
+      "cifar/train/24618": "cifar/train/48005",
+      "cifar/train/31797": "cifar/train/46226",
+      "cifar/train/33788": "cifar/train/46230",
+      "cifar/train/33828": "cifar/train/48005",
+      "cifar/train/35398": "cifar/test/8299",
+      "cifar/train/37546": "cifar/test/6893",
+      "tiny-imagenet-200/train/n02123045/images/n02123045_47.JPEG": "cifar/train/46437",
+      "cifar/train/3589": "cifar/test/9677",
+      "cifar/train/5588": "PetImages/Cat/393.jpg",
+      "cifar/train/3812": "tiny-imagenet-200/val/images/val_6001.JPEG",
+      "tiny-imagenet-200/train/n02231487/images/n02231487_227.JPEG": "tiny-imagenet-200/val/images/val_6001.JPEG",
+      "tiny-imagenet-200/train/n02948072/images/n02948072_348.JPEG": "tiny-imagenet-200/val/images/val_7352.JPEG",
+      "tiny-imagenet-200/train/n04008634/images/n04008634_276.JPEG": "PetImages/Cat/10943.jpg"
+    }
+  }
+}

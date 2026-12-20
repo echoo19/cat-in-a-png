@@ -1,0 +1,5 @@
+# Selection and verification
+
+The final comparison is between inset and insetPlus (the same architecture before and after short calibration). Use validation averages over 9 upright or rotated 1080 × 1920 simulated bursts per level, seeds 2130–2138. Score 20% clean + 20% easy + 30% ordinary + 20% ordinary joint + 10% stress. Use balanced accuracy. Assign 0.5 to unlocked bursts for ranking only. Report accepted model results and lock failures separately. No demo accuracy in the score. A difference below 0.001 favors the parent.
+
+Then freeze. The final camera test uses new seeds 7900–7929 at each difficulty, rotating the source by seed modulo four quarter turns, at original 1920 long side. Independent input distortion seed 19010 and example-view seeds 19500–19515. Held-out split, screened Oxford and interventions only after freeze. Baseline controls use the same v4 architecture, training split and 144-epoch budget. All simulations are sensitivity experiments with no real printer calibration.

@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'">
+<title>This cat is a neural network</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f8f7f4;color:#1b1a19;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;margin:0}
+main{max-width:672px;padding:clamp(24px,6vh,60px) 20px;margin:auto}
+h1{font-size:clamp(25px,5vw,36px);font-weight:550;line-height:1.13;margin:0 0 12px;letter-spacing:-.04em}
+p{color:#595754;margin:0 0 24px;text-wrap:pretty}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+button{font:inherit;background:none;color:inherit;cursor:pointer;padding:0;border:none;text-align:left;letter-spacing:-.02em}
+canvas{width:100%;display:block;margin-bottom:9px;aspect-ratio:1;background:#e8e6e1;image-rendering:pixelated}
+button:hover{text-decoration:underline}
+#result{display:block;border-top:1px solid #cbc9c3;margin-top:24px;padding:16px 0;font-size:23px;letter-spacing:-.025em}
+#scores,pre{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#swap{background:#171715;color:white;padding:10px 16px;margin:20px 22px 10px 0}
+#swap:disabled{opacity:.4;cursor:default}
+small{display:block;color:#5b5751;font-size:14px;line-height:1.45}
+details{border-top:1px solid #cbc9c3;margin-top:24px;padding:14px 0}
+summary{cursor:pointer}
+@media(max-width:490px){body{font-size:15px}.pair{gap:10px}#scores{font-size:13px}}
+</style>
+<main>
+<h1>This cat is a neural network</h1>
+<p>Choose the model and any photograph. Both files stay in this browser. You can disconnect before you start.</p>
+<div class="pair">
+<button id="pickModel"><canvas id="portrait" width="192" height="192"></canvas>Choose model PNG ↗</button>
+<button id="pickPhoto"><canvas id="query" width="64" height="64"></canvas>Choose photo ↗</button>
+</div>
+<input hidden type="file" accept="image/png" id="modelFile">
+<input hidden type="file" accept="image/*" id="photoFile">
+<output id="result" aria-live="polite"></output>
+<div id="scores"></div>
+<button id="swap" disabled>Swap output pixels</button><button id="reset">Clear</button>
+<small>Swap the two groups of pixels in the last layer. The same photo should produce the opposite answer.</small>
+<details><summary>How the pixels become weights</summary>
+<p>Each of the 192 × 192 pixels gives one signed weight via (gray − 127.5) / 127.5. The network reads 3 × 3 tiles, swapping the first three rows with rows 48–50. It averages two groups of 24 final channels to score the classes. These scores are logits, before softmax.</p>
+<pre id="spec"></pre>
+</details>
+</main>
+<script>
+"use strict";
+const ACTIVE_PHYSICAL_SPEC = {
+  family: "physical_v4",
+  arch: "v4",
+  version: "v4-192-final",
+  side: 192,
+  tile: 3,
+  inputSize: 64,
+  widths: [16, 16, 20, 20, 24, 36, 48],
+  poolAfter: [0, 2, 4],
+  stemRowSwap: true, // swaps pixel rows 0..2 with rows (side/4)..(side/4+2) before 3x3 tile extraction
+  alphaFirst: 0.99,
+  alphaRest: 0.985,
+  centerMode: "group4_36",
+  activation: "gelu",
+  logitScale: 8.0,
+  classes: ["cat", "not_cat"],
+};
+function erfApprox(x) {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1.0 / (1.0 + 0.3275911 * ax);
+  const y =
+    1.0 -
+    ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t +
+      0.254829592) *
+      t *
+      Math.exp(-ax * ax);
+  return sign * y;
+}
+
+const INV_SQRT2 = 0.7071067811865475;
+function gelu(x) {
+  return 0.5 * x * (1.0 + erfApprox(x * INV_SQRT2));
+}
+
+function softmax2(l0, l1) {
+  const m = l0 > l1 ? l0 : l1;
+  const e0 = Math.exp(l0 - m);
+  const e1 = Math.exp(l1 - m);
+  const s = e0 + e1;
+  return [e0 / s, e1 / s];
+}
+function buildPhysicalModel(pixels) {
+  const side = Math.round(Math.sqrt(pixels.length));
+  if (side * side !== pixels.length) {
+    throw new Error(`Expected square pixel buffer, got length ${pixels.length}`);
+  }
+  const spec = ACTIVE_PHYSICAL_SPEC;
+
+  const tilesPerSide = side / 3;
+  const numTiles = tilesPerSide * tilesPerSide;
+  const tiles = new Float32Array(numTiles * 9);
+
+  // v4 interior stem placement: swap pixel rows 0..2 with rows k..k+2 (k = side/4) BEFORE tile extraction!
+  const doStemSwap = spec.arch === "v4" || spec.family === "physical_v4" || Boolean(spec.stemRowSwap);
+  const swapTileRow = (side >> 2) / 3;
+
+  // Exact match to: w.view(s//3, 3, s//3, 3).permute(0, 2, 1, 3).reshape(-1, 3, 3)
+  let tIdx = 0;
+  for (let ty = 0; ty < tilesPerSide; ty++) {
+    let srcTy = ty;
+    if (doStemSwap) {
+      if (ty === 0) srcTy = swapTileRow;
+      else if (ty === swapTileRow) srcTy = 0;
+    }
+    const baseY = srcTy * 3;
+    for (let tx = 0; tx < tilesPerSide; tx++) {
+      const baseX = tx * 3;
+      const dst = tIdx * 9;
+      for (let ky = 0; ky < 3; ky++) {
+        const rowOff = (baseY + ky) * side + baseX;
+        for (let kx = 0; kx < 3; kx++) {
+          tiles[dst + ky * 3 + kx] = (pixels[rowOff + kx] - 127.5) / 127.5;
+        }
+      }
+      tIdx++;
+    }
+  }
+
+  const isGroup36 =
+    spec.arch === "v4" ||
+    spec.arch === "v3" ||
+    spec.family === "physical_v4" ||
+    spec.family === "physical_v3" ||
+    spec.centerMode === "group4_36";
+  const layers = [];
+  let cIn = 3;
+  let startTile = 0;
+  const widths = spec.widths;
+
+  for (let i = 0; i < widths.length; i++) {
+    const cOut = widths[i];
+    const count = cOut * cIn;
+    const kernel = new Float32Array(count * 9);
+
+    if (!isGroup36 || i === 0) {
+      // Per-tile 3x3 mean subtraction (9 weights): alphaFirst (0.99) for stem, alphaRest (0.90) for v2 hidden
+      const alpha = i === 0 ? spec.alphaFirst : spec.alphaRest;
+      for (let k = 0; k < count; k++) {
+        const src = (startTile + k) * 9;
+        let sum = 0.0;
+        for (let j = 0; j < 9; j++) sum += tiles[src + j];
+        const off = alpha * (sum / 9.0);
+        const dst = k * 9;
+        for (let j = 0; j < 9; j++) kernel[dst + j] = tiles[src + j] - off;
+      }
+    } else {
+      // v3 hidden layers: group 4 consecutive input-channel 3x3 tiles (36 weights), subtract alphaRest (0.985) * mean36
+      const alpha = spec.alphaRest;
+      const groupsPerOut = cIn >> 2;
+      const totalGroups = cOut * groupsPerOut;
+      for (let g = 0; g < totalGroups; g++) {
+        const src = (startTile + (g << 2)) * 9;
+        let sum = 0.0;
+        for (let j = 0; j < 36; j++) sum += tiles[src + j];
+        const off = alpha * (sum / 36.0);
+        const dst = g * 36;
+        for (let j = 0; j < 36; j++) kernel[dst + j] = tiles[src + j] - off;
+      }
+    }
+
+    layers.push({ cIn, cOut, kernel });
+    startTile += count;
+    cIn = cOut;
+  }
+
+  if (startTile !== numTiles) {
+    throw new Error(`Tile count mismatch: consumed ${startTile}, expected ${numTiles}`);
+  }
+
+  return {
+    family: spec.family,
+    spec,
+    side,
+    parameterCount: side * side,
+    pixelsFloat: Float32Array.from(pixels),
+    layers,
+  };
+}
+
+/** Fast 3x3 stride-1 padding-1 zero-padded 2D convolution on CHW Float32Array */
+function conv3x3Pad1(input, cIn, h, w, kernel, cOut) {
+  const hw = h * w;
+  const out = new Float32Array(cOut * hw);
+
+  for (let oc = 0; oc < cOut; oc++) {
+    const outBase = oc * hw;
+    const kOcBase = oc * cIn * 9;
+
+    for (let ic = 0; ic < cIn; ic++) {
+      const inBase = ic * hw;
+      const kBase = kOcBase + ic * 9;
+      const k00 = kernel[kBase],
+        k01 = kernel[kBase + 1],
+        k02 = kernel[kBase + 2];
+      const k10 = kernel[kBase + 3],
+        k11 = kernel[kBase + 4],
+        k12 = kernel[kBase + 5];
+      const k20 = kernel[kBase + 6],
+        k21 = kernel[kBase + 7],
+        k22 = kernel[kBase + 8];
+
+      // Fast interior (y = 1..h-2, x = 1..w-2): zero bounds checks!
+      for (let y = 1; y < h - 1; y++) {
+        const rPrev = inBase + (y - 1) * w;
+        const rCurr = inBase + y * w;
+        const rNext = inBase + (y + 1) * w;
+        const oRow = outBase + y * w;
+        for (let x = 1; x < w - 1; x++) {
+          out[oRow + x] +=
+            input[rPrev + x - 1] * k00 +
+            input[rPrev + x] * k01 +
+            input[rPrev + x + 1] * k02 +
+            input[rCurr + x - 1] * k10 +
+            input[rCurr + x] * k11 +
+            input[rCurr + x + 1] * k12 +
+            input[rNext + x - 1] * k20 +
+            input[rNext + x] * k21 +
+            input[rNext + x + 1] * k22;
+        }
+      }
+
+      // Border rows (y = 0 and y = h - 1) and border cols (x = 0 and x = w - 1)
+      const borderRows = [0, h - 1];
+      for (let bi = 0; bi < 2; bi++) {
+        const y = borderRows[bi];
+        const oRow = outBase + y * w;
+        for (let x = 0; x < w; x++) {
+          let acc = 0.0;
+          for (let ky = -1; ky <= 1; ky++) {
+            const iy = y + ky;
+            if (iy < 0 || iy >= h) continue;
+            const iRow = inBase + iy * w;
+            const kr = kBase + (ky + 1) * 3;
+            for (let kx = -1; kx <= 1; kx++) {
+              const ix = x + kx;
+              if (ix < 0 || ix >= w) continue;
+              acc += input[iRow + ix] * kernel[kr + kx + 1];
+            }
+          }
+          out[oRow + x] += acc;
+        }
+      }
+      for (let y = 1; y < h - 1; y++) {
+        const oRow = outBase + y * w;
+        for (let bx = 0; bx < 2; bx++) {
+          const x = bx === 0 ? 0 : w - 1;
+          let acc = 0.0;
+          for (let ky = -1; ky <= 1; ky++) {
+            const iRow = inBase + (y + ky) * w;
+            const kr = kBase + (ky + 1) * 3;
+            for (let kx = -1; kx <= 1; kx++) {
+              const ix = x + kx;
+              if (ix < 0 || ix >= w) continue;
+              acc += input[iRow + ix] * kernel[kr + kx + 1];
+            }
+          }
+          out[oRow + x] += acc;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+function maxPool2x2(input, c, h, w) {
+  const nh = h >> 1;
+  const nw = w >> 1;
+  const hw = h * w;
+  const nhw = nh * nw;
+  const out = new Float32Array(c * nhw);
+  for (let ch = 0; ch < c; ch++) {
+    const inBase = ch * hw;
+    const outBase = ch * nhw;
+    for (let y = 0; y < nh; y++) {
+      const r0 = inBase + (y << 1) * w;
+      const r1 = r0 + w;
+      const oRow = outBase + y * nw;
+      for (let x = 0; x < nw; x++) {
+        const x2 = x << 1;
+        let m = input[r0 + x2];
+        const v1 = input[r0 + x2 + 1];
+        if (v1 > m) m = v1;
+        const v2 = input[r1 + x2];
+        if (v2 > m) m = v2;
+        const v3 = input[r1 + x2 + 1];
+        if (v3 > m) m = v3;
+        out[oRow + x] = m;
+      }
+    }
+  }
+  return out;
+}
+
+/** Parameter-free GroupNorm (exact population variance + 1e-5) + activation in-place */
+function groupNormAndActInPlace(x, c, h, w, groups, activation) {
+  const cpg = c / groups;
+  const hw = h * w;
+  const gSize = cpg * hw;
+  const isGelu = activation === "gelu";
+
+  for (let g = 0; g < groups; g++) {
+    const start = g * gSize;
+    const end = start + gSize;
+    let sum = 0.0;
+    for (let i = start; i < end; i++) sum += x[i];
+    const mean = sum / gSize;
+    let sq = 0.0;
+    for (let i = start; i < end; i++) {
+      const d = x[i] - mean;
+      sq += d * d;
+    }
+    const invStd = 1.0 / Math.sqrt(sq / gSize + 1e-5);
+    if (isGelu) {
+      for (let i = start; i < end; i++) x[i] = gelu((x[i] - mean) * invStd);
+    } else {
+      for (let i = start; i < end; i++) {
+        const v = (x[i] - mean) * invStd;
+        x[i] = v > 0 ? v : 0;
+      }
+    }
+  }
+}
+
+/**
+ * Run forward pass on an RGB CHW Float32Array (3 * S * S) normalized to [-1, 1].
+ * Returns { logits: [l0, l1], scores: [p0, p1], prediction, confidence, elapsedMs }.
+ */
+function runInference(modelObj, rgbChwFloat) {
+  const t0 = performance.now();
+
+  const { spec, layers } = modelObj;
+  let h = spec.inputSize;
+  let w = spec.inputSize;
+  let x = rgbChwFloat;
+  const poolSet = new Set(spec.poolAfter);
+  const lastIdx = layers.length - 1;
+
+  for (let i = 0; i < layers.length; i++) {
+    const { cIn, cOut, kernel } = layers[i];
+    x = conv3x3Pad1(x, cIn, h, w, kernel, cOut);
+    if (poolSet.has(i)) {
+      x = maxPool2x2(x, cOut, h, w);
+      h >>= 1;
+      w >>= 1;
+    }
+    const groups = i === lastIdx ? 1 : Math.max(1, cOut >> 2);
+    groupNormAndActInPlace(x, cOut, h, w, groups, spec.activation);
+  }
+
+  // Final logits: logitScale * spatial-and-channel mean over each half of last channels
+  const cLast = layers[lastIdx].cOut;
+  const half = cLast >> 1;
+  const hw = h * w;
+  let s0 = 0.0;
+  let s1 = 0.0;
+  const halfElems = half * hw;
+  for (let i = 0; i < halfElems; i++) s0 += x[i];
+  for (let i = halfElems; i < cLast * hw; i++) s1 += x[i];
+
+  const l0 = spec.logitScale * (s0 / halfElems);
+  const l1 = spec.logitScale * (s1 / halfElems);
+  const scores = softmax2(l0, l1);
+  const predIdx = l0 >= l1 ? 0 : 1;
+
+  return {
+    logits: [l0, l1],
+    scores,
+    prediction: spec.classes[predIdx],
+    confidence: scores[predIdx],
+    elapsedMs: performance.now() - t0,
+  };
+}
+
+/**
+ * Convert an RGBA Uint8ClampedArray (from Canvas getImageData) of size SxS
+ * into exact CHW Float32Array normalized via (x - 127.5) / 127.5.
+ */
+function rgbaToChwNormalized(rgba, size) {
+  const hw = size * size;
+  const out = new Float32Array(3 * hw);
+  for (let i = 0; i < hw; i++) {
+    const p = i << 2;
+    out[i] = (rgba[p] - 127.5) / 127.5;
+    out[hw + i] = (rgba[p + 1] - 127.5) / 127.5;
+    out[2 * hw + i] = (rgba[p + 2] - 127.5) / 127.5;
+  }
+  return out;
+}
+
+function swapPixels(original) {
+  const out = original.slice();
+  const half = 24 * 36;
+  const offset = t => Math.floor(t / 64) * 3 * 192 + (t % 64) * 3;
+  for (let t = 4096 - 2*half; t < 4096 - half; ++t) {
+    for (let row = 0; row < 3; ++row) {
+      for (let col = 0; col < 3; ++col) {
+        const i = offset(t) + row*192 + col;
+        const j = offset(t+half) + row*192 + col;
+        out[i] = original[j];
+        out[j] = original[i];
+      }
+    }
+  }
+  return out;
+}
+
+const $ = id => document.getElementById(id);
+const model = $("portrait").getContext("2d", {willReadFrequently:true});
+const query = $("query").getContext("2d", {willReadFrequently:true});
+let pixels = null, input = null, edited = false;
+const version = [0,0];
+
+function update() {
+  $("scores").textContent = "";
+  $("swap").disabled = !(pixels && input);
+  $("swap").textContent = edited ? "Restore original pixels" : "Swap output pixels";
+  if (!pixels) model.clearRect(0,0,192,192);
+  if (!input) query.clearRect(0,0,64,64);
+  if (pixels) {
+    const frame = model.createImageData(192,192);
+    pixels.forEach((v,i) => frame.data.set([v,v,v,255],4*i));
+    model.putImageData(frame,0,0);
+  }
+  if (!pixels || !input) {
+    $("result").textContent = !pixels ? "Waiting for a 192 × 192 PNG" : "Choose a photo to classify";
+    return;
+  }
+  const net = buildPhysicalModel(pixels);
+  const out = runInference(net,input);
+  $("result").textContent = out.prediction === "cat" ? "Cat" : "Not a cat";
+  $("scores").textContent = "Cat " + out.logits[0].toFixed(4) + "   Not a cat " + out.logits[1].toFixed(4);
+}
+
+async function choose(file,isModel) {
+  if (!file) return;
+  const index = Number(isModel), token = ++version[index];
+  if (isModel) { pixels = null; edited = false; } else input = null;
+  update();
+  try {
+    if (isModel) {
+      const head = new Uint8Array(await file.slice(0,26).arrayBuffer());
+      if (head[24] !== 8 || head[25] !== 0 ||
+          [137,80,78,71,13,10,26,10].some((v,i) => head[i] !== v))
+        throw Error("Choose an 8-bit grayscale PNG.");
+    }
+    const image = await createImageBitmap(file,isModel ? {colorSpaceConversion:"none"} : {});
+    try {
+      if (version[index] !== token) return;
+      if (isModel) {
+        if (image.width!==192 || image.height!==192) throw Error("Choose a 192 × 192 PNG.");
+        model.drawImage(image,0,0);
+        const rgba = model.getImageData(0,0,192,192).data;
+        if (rgba.some((v,i)=>i%4===3 && v!==255)) throw Error("Choose an opaque PNG.");
+        pixels = Uint8Array.from(rgba.filter((v,i) => i%4===0));
+      } else {
+        query.imageSmoothingQuality = "high";
+        query.drawImage(image,0,0,64,64);
+        input = rgbaToChwNormalized(query.getImageData(0,0,64,64).data,64);
+      }
+      update();
+    } finally { image.close(); }
+  } catch (err) {
+    if (version[index] === token) {
+      update();
+      $("result").textContent = err.message;
+    }
+  }
+}
+
+for (const [button,field,isModel] of [["pickModel","modelFile",true],["pickPhoto","photoFile",false]]) {
+  $(button).onclick = () => $(field).click();
+  $(field).onchange = e => {
+    choose(e.target.files[0],isModel);
+    e.target.value = "";
+  };
+}
+$("swap").onclick = () => {
+  pixels = swapPixels(pixels);
+  edited = !edited;
+  update();
+};
+$("reset").onclick = () => {
+  version[0]++; version[1]++;
+  pixels = input = null;
+  edited = false;
+  update();
+};
+$("spec").textContent = JSON.stringify(ACTIVE_PHYSICAL_SPEC,null,2);
+update();
+</script>
+</html>

@@ -1,0 +1,113 @@
+disturbance,severity,units,strength,seed,accuracy
+clean,0,none,0,,0.85
+brightness,1,additive levels,3,,0.85
+brightness,2,additive levels,15,,0.855
+brightness,3,additive levels,40,,0.845
+contrast,1,gain about midgray,0.95,,0.85
+contrast,2,gain about midgray,0.75,,0.85
+contrast,3,gain about midgray,0.5,,0.865
+gamma,1,encoded power,1.05,,0.865
+gamma,2,encoded power,1.3,,0.86
+gamma,3,encoded power,1.8,,0.795
+color_temperature,1,opposed R/B gain change,0.04,,0.85
+color_temperature,2,opposed R/B gain change,0.15,,0.845
+color_temperature,3,opposed R/B gain change,0.35,,0.865
+grayscale_conversion,1,"neutral RGB to grayscale, control","(0.299, 0.587, 0.114, 0)",,0.85
+grayscale_conversion,2,"neutral RGB to grayscale, control","(0.2126, 0.7152, 0.0722, 0)",,0.85
+grayscale_conversion,3,"neutral RGB to grayscale, control","(0.3333333333333333, 0.3333333333333333, 0.3333333333333333, 0)",,0.85
+quantization,1,bits endpoint inclusive,7,,0.855
+quantization,2,bits endpoint inclusive,6,,0.845
+quantization,3,bits endpoint inclusive,4,,0.85
+limited_dynamic_range,1,levels clipped at each end,10,,0.86
+limited_dynamic_range,2,levels clipped at each end,32,,0.8
+limited_dynamic_range,3,levels clipped at each end,64,,0.52
+sensor_noise,1,additive Gaussian sigma levels,0.5,31,0.86
+sensor_noise,1,additive Gaussian sigma levels,0.5,32,0.855
+sensor_noise,1,additive Gaussian sigma levels,0.5,33,0.855
+sensor_noise,1,additive Gaussian sigma levels,0.5,34,0.85
+sensor_noise,1,additive Gaussian sigma levels,0.5,35,0.86
+sensor_noise,2,additive Gaussian sigma levels,2,31,0.855
+sensor_noise,2,additive Gaussian sigma levels,2,32,0.86
+sensor_noise,2,additive Gaussian sigma levels,2,33,0.835
+sensor_noise,2,additive Gaussian sigma levels,2,34,0.845
+sensor_noise,2,additive Gaussian sigma levels,2,35,0.86
+sensor_noise,3,additive Gaussian sigma levels,6,31,0.785
+sensor_noise,3,additive Gaussian sigma levels,6,32,0.85
+sensor_noise,3,additive Gaussian sigma levels,6,33,0.83
+sensor_noise,3,additive Gaussian sigma levels,6,34,0.81
+sensor_noise,3,additive Gaussian sigma levels,6,35,0.855
+ink_spread,1,fraction toward local darkest,0.05,,0.855
+ink_spread,2,fraction toward local darkest,0.2,,0.835
+ink_spread,3,fraction toward local darkest,0.5,,0.63
+halftone,1,ordered screen dots per axis per pixel,8,,0.865
+halftone,2,ordered screen dots per axis per pixel,4,,0.525
+halftone,3,ordered screen dots per axis per pixel,2,,0.565
+printer_resolution,1,"effective samples across square, BOX down/up",1000,,0.85
+printer_resolution,2,"effective samples across square, BOX down/up",768,,0.85
+printer_resolution,3,"effective samples across square, BOX down/up",512,,0.85
+optical_blur,1,Gaussian sigma px,0.4,,0.86
+optical_blur,2,Gaussian sigma px,0.7,,0.74
+optical_blur,3,Gaussian sigma px,1.2,,0.605
+jpeg,1,Pillow quality,100,,0.855
+jpeg,2,Pillow quality,95,,0.845
+jpeg,3,Pillow quality,80,,0.865
+camera_sharpening,1,"unsharp gain, sigma 1 px",0.2,,0.865
+camera_sharpening,2,"unsharp gain, sigma 1 px",0.7,,0.855
+camera_sharpening,3,"unsharp gain, sigma 1 px",1.5,,0.835
+image_resampling,1,"intermediate side px, bilinear",2048,,0.82
+image_resampling,2,"intermediate side px, bilinear",1100,,0.815
+image_resampling,3,"intermediate side px, bilinear",850,,0.815
+perspective,1,approx projective edge offset px,0.1,,0.86
+perspective,2,approx projective edge offset px,1,,0.5
+perspective,3,approx projective edge offset px,10,,0.5
+rotation,1,degrees about center,0.01,,0.865
+rotation,2,degrees about center,0.08,,0.845
+rotation,3,degrees about center,0.5,,0.625
+uneven_lighting,1,linear edge gain shift,0.05,,0.85
+uneven_lighting,2,linear edge gain shift,0.2,,0.84
+uneven_lighting,3,linear edge gain shift,0.5,,0.805
+shadow,1,darkening fraction near left edge,0.1,,0.845
+shadow,2,darkening fraction near left edge,0.4,,0.8
+shadow,3,darkening fraction near left edge,0.8,,0.65
+lens_distortion,1,radial corner offset px,0.2,,0.86
+lens_distortion,2,radial corner offset px,1,,0.585
+lens_distortion,3,radial corner offset px,6,,0.505
+alignment,1,horizontal offset px,0.1,,0.85
+alignment,2,horizontal offset px,0.5,,0.725
+alignment,3,horizontal offset px,1,,0.52
+paper_curvature,1,vertical sag px,0.15,,0.84
+paper_curvature,2,vertical sag px,0.8,,0.75
+paper_curvature,3,vertical sag px,3,,0.5
+crop,1,px removed per edge then fit,0.1,,0.845
+crop,2,px removed per edge then fit,1,,0.625
+crop,3,px removed per edge then fit,5,,0.505
+pixel_grid_displacement,1,independent Gaussian jitter sigma px per axis,0.1,31,0.855
+pixel_grid_displacement,1,independent Gaussian jitter sigma px per axis,0.1,32,0.855
+pixel_grid_displacement,1,independent Gaussian jitter sigma px per axis,0.1,33,0.83
+pixel_grid_displacement,1,independent Gaussian jitter sigma px per axis,0.1,34,0.85
+pixel_grid_displacement,1,independent Gaussian jitter sigma px per axis,0.1,35,0.85
+pixel_grid_displacement,2,independent Gaussian jitter sigma px per axis,0.3,31,0.76
+pixel_grid_displacement,2,independent Gaussian jitter sigma px per axis,0.3,32,0.745
+pixel_grid_displacement,2,independent Gaussian jitter sigma px per axis,0.3,33,0.77
+pixel_grid_displacement,2,independent Gaussian jitter sigma px per axis,0.3,34,0.77
+pixel_grid_displacement,2,independent Gaussian jitter sigma px per axis,0.3,35,0.795
+pixel_grid_displacement,3,independent Gaussian jitter sigma px per axis,0.75,31,0.615
+pixel_grid_displacement,3,independent Gaussian jitter sigma px per axis,0.75,32,0.505
+pixel_grid_displacement,3,independent Gaussian jitter sigma px per axis,0.75,33,0.485
+pixel_grid_displacement,3,independent Gaussian jitter sigma px per axis,0.75,34,0.53
+pixel_grid_displacement,3,independent Gaussian jitter sigma px per axis,0.75,35,0.53
+combined,1,simulation preset in composite(),1,31,0.845
+combined,1,simulation preset in composite(),1,32,0.85
+combined,1,simulation preset in composite(),1,33,0.855
+combined,1,simulation preset in composite(),1,34,0.85
+combined,1,simulation preset in composite(),1,35,0.855
+combined,2,simulation preset in composite(),2,31,0.68
+combined,2,simulation preset in composite(),2,32,0.68
+combined,2,simulation preset in composite(),2,33,0.66
+combined,2,simulation preset in composite(),2,34,0.665
+combined,2,simulation preset in composite(),2,35,0.68
+combined,3,simulation preset in composite(),3,31,0.5
+combined,3,simulation preset in composite(),3,32,0.5
+combined,3,simulation preset in composite(),3,33,0.505
+combined,3,simulation preset in composite(),3,34,0.505
+combined,3,simulation preset in composite(),3,35,0.5

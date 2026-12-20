@@ -1,0 +1,27 @@
+{
+  "source_title": "File:Tabby cat with blue eyes-3336579.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tabby_cat_with_blue_eyes-3336579.jpg",
+  "license": "CC0 1.0 Universal (Public Domain)",
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "mode": "L",
+  "crop_box_source": [
+    0,
+    0,
+    2877,
+    2877
+  ],
+  "paths": {
+    "repo": "assets/target_cat_1024.png"
+  },
+  "stats": {
+    "pixel_mean": 141.4,
+    "pixel_std": 65.38,
+    "weight_mean": 0.109,
+    "weight_std": 0.5128,
+    "pixel_min": 3,
+    "pixel_max": 252
+  }
+}
